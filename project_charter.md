@@ -201,9 +201,25 @@ The Gantt chart below illustrates the estimated durations and dependencies of th
 
 #### 2.8.1 Risks
 
-#### 2.8.2 Assumptions
+Risk Register
 
-#### 2.8.3 Constraints
+| ID | Risk Description | Category | Potential Response |
+| --- | --- | --- | --- |
+| R01 | Historical transaction data may expose sensitive customer info | Data / Privacy | De-identify data, encrypt storage, and enforce least-privilege access |
+| R02 | Severe class imbalance may cause the model to miss fraudulent transactions | Technical | Use stratified sampling, class weights, resampling, and recall-focused metrics |
+| R03 | Fraud patterns may change after deployment | Model / External | Monitor model drift and establish a scheduled retraining process |
+| R04 | Spark preprocessing or real-time scoring may not meet throughput targets | Technical / Integration | Run early performance tests and retain a scalable batch-processing fallback |
+| R05 | Anomaly detection may identify emerging fraud patterns missed by supervised models | Opportunity / Technical | Prototype isolation forest and one-class SVM models alongside the baseline |
+
+Qualitative Risk Analysis
+
+| Risk | Probability | Impact | Score | Priority |
+| --- | --- | --- | ---: | --- |
+| R02 - Fraud missed because of class imbalance | 3 - High | 3 - High | 9 | High |
+| R01 - Sensitive transaction data exposure | 2 - Medium | 3 - High | 6 | High |
+| R04 - Preprocessing or scoring throughput failure | 2 - Medium | 2 - Medium | 4 | Medium |
+| R03 - Model drift after deployment | 1 - Low | 3 - High | 3 | Medium |
+| R05 - Anomaly detection improves fraud recall | 1 - Low | 2 - Medium | 2 | Low |
 
 ## Section 3. Project Organization
 
